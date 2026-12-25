@@ -166,12 +166,13 @@ export default async function ProductDetailPage({ params }) {
             <ProductVariantProvider variants={safeProduct.variants}>
 
               {/* Gallery Panel — sticks in place while purchase details scroll on desktop */}
-              <Reveal className="lg:sticky lg:top-[104px] lg:self-start">
+              <div className="lg:sticky lg:top-[104px] lg:self-start">
                 <ProductGallery images={safeProduct.images} name={safeProduct.name} featuredImage={safeProduct.featured_image_url} />
-              </Reveal>
+              </div>
 
-              {/* Purchase Options */}
-              <Reveal delay={100} className="flex flex-col">
+              {/* Purchase Options — not wrapped in Reveal, so the details are
+                  visible on phones without having to scroll first */}
+              <div className="flex flex-col">
               {product.gender && (
                 <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold-400/20 bg-ink-soft/80 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-200 backdrop-blur-md mb-4 w-fit">
                   <Sparkles className="w-3.5 h-3.5 text-gold-300 animate-pulse" />
@@ -264,7 +265,7 @@ export default async function ProductDetailPage({ params }) {
                     </div>
                   </div>
                 )}
-              </Reveal>
+              </div>
             </ProductVariantProvider>
           </div>
 
